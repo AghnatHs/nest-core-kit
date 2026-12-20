@@ -5,6 +5,9 @@
   "author": "Aghnat Hasya Sayyidina aghnathasya@gmail.com",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "build": "cross-env NODE_ENV=production nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

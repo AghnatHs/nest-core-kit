@@ -2,7 +2,7 @@
 # NEST JS DOCKERFILE by https://www.tomray.dev/nestjs-docker-production#putting-it-all-together
 ####################
 
-FROM node:24-alpine As development
+FROM node:26-alpine As development
 
 # Create app directory
 WORKDIR /usr/src/app
@@ -25,7 +25,7 @@ USER node
 # BUILD FOR PRODUCTION
 ###################
 
-FROM node:24-alpine As build
+FROM node:26-alpine As build
 
 WORKDIR /usr/src/app
 
@@ -52,7 +52,7 @@ USER node
 # PRODUCTION
 ###################
 
-FROM node:24-alpine As production
+FROM node:26-alpine As production
 
 # Copy the bundled code from the build stage to the production image
 COPY --chown=node:node --from=build /usr/src/app/node_modules ./node_modules
